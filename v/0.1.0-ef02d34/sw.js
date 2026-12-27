@@ -1,3 +1,51 @@
+// Pages serves each versioned .gzpart as opaque bytes. Supply the original
+// bytes only for the exact part requests made by UE's fetchWhole below.
+(() => {
+  'use strict';
+  const nativeFetch = self.fetch.bind(self);
+  const parts = new Map([{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0000.gzpart","size":8388608,"sha1":"b206c8d9f0f2ccb17f3c364d467bdd7496615185","sha256":"793a0835fd738dbf56577766e060e9374ee670ff8ae8d52c61019c4be826c89d","wireSize":3183399,"wireSha256":"afe177211c9521e57f0f0d11dc0778e924d9406b5f6ac3639bcbad96095acd28"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0001.gzpart","size":8388608,"sha1":"12833ba217cc691562495b20cac7282ad4a5799b","sha256":"52e910af297197a977a33f5a413d4d674748ffde458e1fe9588509941bb75e0d","wireSize":2827385,"wireSha256":"ac441c7ac4d1ac5d2f6459456f1affc07c826f0e0a247d6082aaabd765be7445"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0002.gzpart","size":8388608,"sha1":"8e1aa6c46a3817c36fa86a86e13ff4b78dd09ffb","sha256":"b45f3150a920fed68d0e543c16aedde4af7ee697f293c1fb7558e740b24fe12c","wireSize":2572097,"wireSha256":"cb86857b95f1fc79ae7d90360b07ae81341d146c462d5d528c547ffd9880bd53"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0003.gzpart","size":8388608,"sha1":"a9bbf01c352fb9ac98f688cb01c5b770a07c7518","sha256":"f7414013d7ea77311dbd8b172754613fb70f189c519ae5c0256038a3c0182c2e","wireSize":2746622,"wireSha256":"32441a2fca3f7a1ea3e87794f2a8103631478d16759e5be5acd2cbbb25c48e68"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0004.gzpart","size":8388608,"sha1":"efbe67c052f32824bfdb48a237b8eb1ee30b36cf","sha256":"cc634aa9d37c093ed11846d225d90cf28a5858e6e39e6bc73de1b8bc7536ab38","wireSize":2848055,"wireSha256":"25215864bd12bf03c18e440c6fe13ace047f171b2dd31a5b985ea619dd8f1189"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0005.gzpart","size":8388608,"sha1":"056154c38c6eec9d9bd708af31745fc1a3a0e80d","sha256":"68bbc1d044e99619f2b181486ce07817694a1766eb683988f9a060829335f822","wireSize":2107311,"wireSha256":"82783716e63c03f4a6e990fccb62196ccad30d7a028933243bfaa36408abdf7d"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0006.gzpart","size":8388608,"sha1":"d1a9e53d300b780d88dbc55a1b6cbd3d37f5a411","sha256":"28716ad4fc42a60f386d81a9b01bc91c2153a928edfc80efa68ceaaa21968ad5","wireSize":2342537,"wireSha256":"31228c453f0e3c0d44e682fc8fed1123adba53bb68ef7cc6e5e5b083485e252f"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0007.gzpart","size":8388608,"sha1":"637a2634a6c0528a34f360a719a7f97d35fb92ad","sha256":"1715452118ceaa4f71be30bc5415c37d937b50e232e1c46edd46826a4978ef56","wireSize":2149345,"wireSha256":"58ec3e52c0d2fc3372bc4b529926a0ba8b39da8b46eeff24bf1b168fa4144599"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0008.gzpart","size":8388608,"sha1":"c048bfc5948ac9dff273df75ed477d3777a4d6bc","sha256":"bdb0f974106c015429556023d6fe51a6bc4c42065f1cd16b545dc4a2a8ec96af","wireSize":2370406,"wireSha256":"7ea4a7b5b77db6cd33cfbb8858f036f792ed1ea82b45d811f587a211209eb5b2"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0009.gzpart","size":8388608,"sha1":"2c5f2c534ccffc595a5ab4fab5e9744c9be0ac3c","sha256":"b891b080a932bd9a56538695eaa827070b7b6c599a01c7eb150dd32018f960a4","wireSize":4387801,"wireSha256":"4546351042def94960f1fd773c4f7f3a73784411a91bcffab5568dcc45d789b7"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0010.gzpart","size":8388608,"sha1":"8646e2e14a673f2ed6632195060e9c4626ee29ad","sha256":"775779d6880130e52008c2384626e327a9c7787b4445c73cae7f230ccee91f55","wireSize":3596078,"wireSha256":"c07711ae6c442dd33a2542d42b58ab7657fa393d84601fe55e73eeaa52043b18"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0011.gzpart","size":8388608,"sha1":"c14058b0dcfc40b9711686b4d2d85580c77b5f5d","sha256":"dc1efa26ce0b125cc613d3b8154e2d323f070fcaffe33f201cd2410320a08787","wireSize":1345830,"wireSha256":"4721dda36ec04a0123e613ae6a64fc75d1d65314a877249c77c5af36c93cfffb"},{"url":"BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm.part0012.gzpart","size":2357376,"sha1":"4db1f3cc74fc2116abe6184d74d6bf608383c724","sha256":"d3445986113923bbc431cf525a524054d86e91cfc90f814865059d082235bff3","wireSize":545311,"wireSha256":"9cfc39ed09a83935beb7896c6fd713473a1542b4faba58ddf002b003522b0f98"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0000.gzpart","size":8388608,"sha1":"72ec8dc35930fcef3f3bf4907210ec4e3903647c","sha256":"af5bb97aebc7f2c45a92280e5c3e312fd8fd742142fcd7e8c0bdf8b016921218","wireSize":8060516,"wireSha256":"6e611cf5ea9bef61080e1ac62ab5c260a0da4c90fccfb2ad4d1b824d62e0f07b"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0001.gzpart","size":8388608,"sha1":"dc882e56b6e5d935a37791f89ca25bca371d22c1","sha256":"4732851dff580c920b5476596308deb0176a39ea6959bf798fb4abbe1d42c54a","wireSize":8271458,"wireSha256":"e0e5436546533e27ed99f31dd6cb955d9c1768df4f83205e82e0d6c06758e073"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0002.gzpart","size":8388608,"sha1":"127aa1cba388b5b6592a2fbbbd8c380a5fe11c98","sha256":"04d829f864797f757981d2b8c5e95182c93958d9885b014b566350b81e88574e","wireSize":8251407,"wireSha256":"011c7c1e0dae3810b58020c8b0179fe60f507f719d16702976962f90a575a137"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0003.gzpart","size":8388608,"sha1":"cd1ef5a4610336e0d93bf3045d34432cf7cd19ea","sha256":"f7d80b006227899a5dfa784b0f5a4f27955d996895ac93d339d2c8ca751d6276","wireSize":8292274,"wireSha256":"bac8ae075df9ea9564017d288e33e7d071ca972b5dc986d5becff42d37fb9988"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0004.gzpart","size":8388608,"sha1":"e605f7f02f7300e0d517312e1b16face087d7977","sha256":"8667c80e3b292e68dd7e8422ee4ab36adfea789aeabe7a116913ac79257b28ee","wireSize":8313457,"wireSha256":"82ba650439563c632eaf6a25e32945638af1c5754cb38f4a9eaec6504dc1c1ba"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0005.gzpart","size":8388608,"sha1":"a7ad88cba77acdb0ff33d68bf70aeece6befeff2","sha256":"bcf24450e79c3b60ecb199642aaf46ffc3e7ee0cfdf0b1dfd7da8ae6fa50e2a1","wireSize":8391053,"wireSha256":"0f2d3589ea55bfab2ee1b3cd07172ba603e74f64b6577d9fbad0a8541a343273"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0006.gzpart","size":8388608,"sha1":"57a616d1af3cb44043e3ec10ffc1a22b35242dd2","sha256":"99649f80f938d66d494e278f179f4e995b1a205929489b43b1c9e93238e641ba","wireSize":8388990,"wireSha256":"ee8c17b5cbdddd17e987d5d2e5fc46cc73f3316ed0e65466510f642de01eb056"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0007.gzpart","size":8388608,"sha1":"314cdd1db2a81bc340dc221e9cb292f249d075f7","sha256":"22fd2405e4e29e226ad7dc2f11a55dadcf16e6f2d9a3747caa640ce547eeef70","wireSize":8391010,"wireSha256":"d1667fcf51dec09b2d741e7f0531bb2eab9abdd5fe0ab72af1859f48cd872524"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0008.gzpart","size":8388608,"sha1":"f33450403684313c6b210c67b8e99612a41b5956","sha256":"750d8a7e92770ae724a2ac3264000221e0fe1fbbb6ad662e6d192e7d9386873d","wireSize":8389667,"wireSha256":"b61a6f6fe3576a8bb407d6b5eef2dd2e30aea8462cb8f30bccd1ccfdc7a44e47"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0009.gzpart","size":8388608,"sha1":"a8d3f83d9ed3bc88139b35eaef438a71bb1670ba","sha256":"17678b5f8de851bb743fe8b8e2f99b0692248e48c689429caf94bbae76c418e3","wireSize":8387601,"wireSha256":"f22c96d33a003b63eaa4508a3da4ed0663e22f78e99bffded078b72218d71e6d"},{"url":"BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas.part0010.gzpart","size":5544240,"sha1":"268badd8e107b8034430cd9781b08867b699813b","sha256":"f03d69985ed1c16649eb0151e82e7f7ff92a7c3367f56b75bd597e1415bd7460","wireSize":5509516,"wireSha256":"0ec367305ce1866cda56a06dff7fde0108beb965e4df0f87f50062bcfb4095cc"}].map(part => [
+    new URL(part.url, self.registration.scope).href + '?v=' + part.sha1, part
+  ]));
+
+  async function checked(stream, size, sha256) {
+    const result = new Uint8Array(size);
+    const reader = stream.getReader();
+    let offset = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      if (value.length > size - offset) {
+        await reader.cancel();
+        throw new Error('Oversized release part');
+      }
+      result.set(value, offset);
+      offset += value.length;
+    }
+    if (offset !== size) throw new Error('Truncated release part');
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', result));
+    if (Array.from(digest, x => x.toString(16).padStart(2, '0')).join('') !== sha256)
+      throw new Error('Release part digest mismatch');
+    return result;
+  }
+
+  self.fetch = async (url, init) => {
+    const part = parts.get(url);
+    if (!part || init?.cache !== 'no-store' || (init.method && init.method !== 'GET'))
+      return nativeFetch(url, init);
+    // UE collects the Response headers for every part before reading any
+    // body. Start each transfer on demand to avoid exhausting HTTP/1 slots.
+    return new Response(new ReadableStream({
+      async pull(controller) {
+        const response = await nativeFetch(url, {...init, redirect: 'error'});
+        if (response.status !== 200 || !response.body) throw new Error('Release part unavailable');
+        const wire = await checked(response.body, part.wireSize, part.wireSha256);
+        const decoded = new Response(wire).body.pipeThrough(new DecompressionStream('gzip'));
+        controller.enqueue(await checked(decoded, part.size, part.sha256));
+        controller.close();
+      }
+    }, {highWaterMark: 0}));
+  };
+})();
 // The game's data cache. Serves the game's binaries and the files of
 // wasm-manifest.json from Cache Storage, keyed by each file's sha1, and answers the fetch backend's range reads from the
 // cached copy. A file not yet cached is fetched whole once (Brotli at transport where the host has it) and its reads wait
