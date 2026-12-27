@@ -1,0 +1,16 @@
+[
+  {"url": "BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.js", "size": 279449, "sha1": "989cf2a9c4fbd8128c01d2d11b6a90cbdf56a3e3", "br": 0},
+  {"url": "BiteOfLegend/Binaries/Wasm/BiteOfLegend-Wasm-Shipping.wasm", "size": 89698861, "sha1": "5aa1914cd04e9dae53c0229984b903fb89aefb76", "br": 0, "code": "ec77054c3ceb40a3d21adf1c139e99fd5a6c1b5b"},
+  {"url": "BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.pak", "size": 9056915, "sha1": "b1b3485e9faeb686ba240bbc59504dc61539d8f8", "br": 0},
+  {"url": "BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas", "size": 76767504, "sha1": "c14830069e6fa42177fbf9959b3f376cde9a23fa", "br": 0},
+  {"url": "BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.utoc", "size": 154434, "sha1": "b0c6840a78fdd6e6e50411e7563e7689c80ff43c", "br": 0},
+  {"url": "BiteOfLegend/Content/Paks/global.ucas", "size": 16, "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff", "br": 0},
+  {"url": "BiteOfLegend/Content/Paks/global.utoc", "size": 206, "sha1": "feefe947075479c18ecefc4229e5e36a5e043313", "br": 0},
+  {"url": "BiteOfLegend/Content/ShaderArchive-BiteOfLegend-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1890124, "sha1": "14765373d7ef2fb41ccb9b39d2e9d9153ada2e57", "br": 0, "tier": "deferred"},
+  {"url": "BiteOfLegend/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5522191, "sha1": "677088bb2b9fade90d4aafe7d8f73623ec60c05e", "br": 0, "tier": "deferred"},
+  {"url": "BiteOfLegend/Content/ShaderTypeInfo-BiteOfLegend-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 7932, "sha1": "16cf64bb34866faa70b140e5c2c943ef12e3c9a5", "br": 0, "tier": "deferred"},
+  {"url": "BiteOfLegend/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 22524, "sha1": "0f90587614e632dc5541b767ba1810ac29a6e601", "br": 0, "tier": "deferred"},
+  {"url": "Engine/Config/StagedBuild_BiteOfLegend.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471", "br": 0},
+  {"url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72", "br": 0},
+  {"url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 820694, "sha1": "517263417240a2f45411282143e6b2b3dc19099b", "br": 0, "tier": "deferred"}
+]
