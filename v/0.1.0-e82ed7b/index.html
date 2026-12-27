@@ -391,6 +391,14 @@ body:not([data-cover="failed"]):not([data-cover="ended"]) #cover:not(.unsupporte
   body:not([data-cover="failed"]):not([data-cover="ended"]) #cover:not(.unsupported):not(:has(#error[style*="block"])) #art:not(.shell) #lesson-nav { top:env(safe-area-inset-top); font-size:12px }
   #lesson-nav a { padding:6px 2px }
 }
+@media (hover:hover) and (pointer:fine) {
+  @container page (orientation:portrait) {
+    #say-l { --x:55 } #say-r { --x:292 }
+    #kw { --x:118; --y:644 } #ka { --x:56; --y:708 }
+    #ks { --x:118; --y:708 } #kd { --x:180; --y:708 }
+    #mouse { --x:358; --y:657 }
+  }
+}
 @media (prefers-reduced-motion:reduce) {
   #next, #next::after, #next *, #next *::before, #next *::after { animation:none!important; transition:none!important }
   #next #right { transform:scaleX(-1) }
