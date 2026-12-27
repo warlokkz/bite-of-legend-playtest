@@ -1,1 +1,0 @@
--project="../../../BiteOfLegend/BiteOfLegend.uproject" -WebRelay=127.0.0.1:10100
