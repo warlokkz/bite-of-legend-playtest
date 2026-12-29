@@ -1,0 +1,14 @@
+[
+  {"path": "/BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.pak", "url": "BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.pak", "size": 70701314, "sha1": "5429f5d0e0f62530aa0aad43319a2531a7a84d93"},
+  {"path": "/BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas", "url": "BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.ucas", "size": 90316688, "sha1": "1bccf1475ab1491dc0f5470ec17fc9572179c069"},
+  {"path": "/BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.utoc", "url": "BiteOfLegend/Content/Paks/BiteOfLegend-Wasm.utoc", "size": 202049, "sha1": "97e892e6994ccedf450fe2be05dcee480f94669b"},
+  {"path": "/BiteOfLegend/Content/Paks/global.ucas", "url": "BiteOfLegend/Content/Paks/global.ucas", "size": 16, "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff"},
+  {"path": "/BiteOfLegend/Content/Paks/global.utoc", "url": "BiteOfLegend/Content/Paks/global.utoc", "size": 206, "sha1": "feefe947075479c18ecefc4229e5e36a5e043313"},
+  {"path": "/BiteOfLegend/Content/ShaderArchive-BiteOfLegend-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "BiteOfLegend/Content/ShaderArchive-BiteOfLegend-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1907989, "sha1": "aa55c245a32a0f9378140fcd34e13a9232e0e122", "tier": "deferred"},
+  {"path": "/BiteOfLegend/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "BiteOfLegend/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5522191, "sha1": "677088bb2b9fade90d4aafe7d8f73623ec60c05e", "tier": "deferred"},
+  {"path": "/BiteOfLegend/Content/ShaderTypeInfo-BiteOfLegend-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "BiteOfLegend/Content/ShaderTypeInfo-BiteOfLegend-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 8036, "sha1": "b3b12a1f77f993c018185c3aca9684a7d72cbbfe", "tier": "deferred"},
+  {"path": "/BiteOfLegend/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "BiteOfLegend/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 22524, "sha1": "0f90587614e632dc5541b767ba1810ac29a6e601", "tier": "deferred"},
+  {"path": "/Engine/Config/StagedBuild_BiteOfLegend.ini", "url": "Engine/Config/StagedBuild_BiteOfLegend.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471"},
+  {"path": "/Engine/Content/Renderer/TessellationTable.bin", "url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72"},
+  {"path": "/Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 820694, "sha1": "517263417240a2f45411282143e6b2b3dc19099b", "tier": "deferred"}
+]
