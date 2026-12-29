@@ -39,14 +39,24 @@
     return result;
   }
 
+  function notifyFailure(part, status) {
+    // A later terminal stop may need the piece number. A successful
+    // fallback never sends a report just because a transfer retried.
+    const m = /^(.*)\.part(\d+)\.gzpart$/.exec(part.url);
+    if (!m || typeof post !== 'function') return;
+    post({type:'bite-part-failed', path:m[1], part:Number(m[2])+1, status, expected:part.wireSize});
+  }
+
   async function download(part, signal) {
     // Restart just this piece after a broken connection, temporary HTTP
     // error or incomplete body. Never emit bytes until both checks pass.
     for (let attempt = 0; ; attempt++) {
       if (signal?.aborted) throw signal.reason;
+      let status = 0;
       try {
         const url = key(part);
         const response = await nativeFetch(url, {cache: 'no-store', redirect: 'error', signal});
+        status = response.status;
         if (response.status !== 200 || !response.body) {
           await response.body?.cancel();
           throw new Error('Release part unavailable (' + response.status + ')');
@@ -55,7 +65,11 @@
         const decoded = new Response(wire).body.pipeThrough(new DecompressionStream('gzip'));
         return await checked(decoded, part.size, part.sha256);
       } catch (error) {
-        if (attempt >= 2 || signal?.aborted || error.name === 'AbortError') throw error;
+        if (signal?.aborted || error.name === 'AbortError') throw error;
+        if (attempt >= 2) {
+          try { notifyFailure(part, status); } catch {}
+          throw error;
+        }
         await new Promise(resolve => setTimeout(resolve, attempt ? 750 : 200));
       }
     }
