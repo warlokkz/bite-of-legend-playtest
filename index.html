@@ -86,7 +86,7 @@ h1 img { width: calc(330 * var(--u)); height: auto; aspect-ratio: 1223 / 179 }
     <div class="meal"><img id="meal" alt="" src="art/meal.webp" onload="this.className='on'"><i id="fire"></i><i id="steam"></i></div>
   </div>
 <div id="foot"><button id="go"><i class="fill"><u></u></i><b>Play</b></button></div></div>
-<div id="shelf"><button id="install" hidden>Install</button><select id="build" aria-label="Game version"><option value="0.1.0-e2d00ff5">Latest · 0.1.0-e2d00ff5</option><option value="0.1.0-f5929817">0.1.0-f5929817</option><option value="0.1.0-efc44949">0.1.0-efc44949</option></select></div>
+<div id="shelf"><button id="install" hidden>Install</button><select id="build" aria-label="Game version"><option value="0.1.0-e763c834">Latest · 0.1.0-e763c834</option><option value="0.1.0-e2d00ff5">0.1.0-e2d00ff5</option><option value="0.1.0-f5929817">0.1.0-f5929817</option></select></div>
 <script>
 const picker=document.querySelector('#build'),add=document.querySelector('#install')
 let pin=''
@@ -102,4 +102,98 @@ picker.onchange=()=>{pin=picker.selectedIndex?picker.value:'';try{localStorage.s
 document.querySelector('#go').onclick=()=>location.assign('./v/'+picker.value+'/')
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();add.hidden=false;add.onclick=()=>{e.prompt();add.hidden=true}})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
-</script></html>
+</script><!--bite-new-game--><style>
+#again{min-height:46px;margin:8px 0 0 4px;padding:0 22px;border:1px solid #56321566;border-radius:23px;background:#fffaeeeb;font:600 17px Georgia}
+#again[hidden]{display:none}
+#over{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:#3a221666;color:var(--ink);
+  padding:calc(10px + var(--t)) calc(5vw + var(--r)) calc(10px + var(--b)) calc(16px + var(--l))}
+#over::backdrop{background:none}
+/* The answers lie on the other side of the page from the button that asks: lying to the right of it, upright above it. */
+#over[open]{display:flex;align-items:center;justify-content:flex-end}
+#over>div{box-sizing:border-box;width:min(440px,46vw);max-height:100%;overflow:auto;padding:20px 22px 22px;border-radius:18px;background:var(--paper);box-shadow:0 8px 40px #3a221666;text-align:center}
+#over b{display:block;font:400 32px/1.2 "Village Title",Palatino,Georgia,serif}
+#over p{margin:8px 0 18px;font:17px/1.35 Georgia,serif;text-wrap:balance}
+#over button{display:block;width:100%;min-height:58px;border-radius:14px;font:600 19px Georgia}
+#stay{border:0;background:var(--ink);color:#fffaee}
+#fresh{margin-top:16px;border:2px solid #a8321f;background:none;color:#a8321f}
+#over button:disabled{opacity:.4}
+@media(orientation:portrait){
+  #load.again{--more:58px}
+  #again{margin:8px 0 0}
+  #over{padding-left:calc(16px + var(--l));padding-right:calc(16px + var(--r));padding-top:calc(9vh + var(--t))}
+  #over[open]{align-items:flex-start;justify-content:center}
+  #over>div{width:min(370px,100%)}
+}
+</style>
+<button id="again" hidden>New game</button>
+<dialog id="over" role="alertdialog" aria-labelledby="over-ask" aria-describedby="over-what"><div>
+<b id="over-ask">Start over?</b><p id="over-what">Your village, money and recipes will be gone.</p>
+<button id="stay" autofocus>Keep playing</button><button id="fresh">Start over</button></div></dialog>
+<script>
+(() => {
+  const find = id => document.getElementById(id);
+  const again = find('again'), over = find('over'), stay = find('stay'), fresh = find('fresh'), what = find('over-what'), build = find('build');
+  const note = 'bite.solo.new', prefix = 'bite.ue.solo.1.', words = what.textContent;
+  const records = ['bitesolo-a.sav', 'bitesolo-b.sav', 'bitesolo-resume.sav', 'bitesolo-close.sav', 'village.family.1', 'village.family.1.breakfast'];
+  const known = new Map();
+  let seen = null, turn = 0, wake = 0;
+
+  // The game kept in this browser, or null without one. The page only looks, the game itself clears its places.
+  function current() {
+    try {
+      const mark = /^(?:([1-9]\d{0,5}-[0-9a-f]{8})(?:<(?:[1-9]\d{0,5}-[0-9a-f]{8})?)?)?$/.exec(localStorage.getItem(prefix + 'game') ?? '');
+      if (!mark) return null;
+      const game = mark[1] ?? '';
+      return records.some(name => localStorage.getItem(prefix + (game && game + '.') + name)) ? game : null;
+    } catch { return null; }
+  }
+  // Older versions of the game do not read the note. Each one says so on its own page, which Play loads anyway.
+  function knows(version) {
+    if (!known.has(version)) known.set(version, fetch('./v/' + version + '/').then(page => page.ok ? page.text() : '')
+      .then(page => page.includes('<meta name="bite-new-game" content="1">')).catch(() => { known.delete(version); return false; }));
+    return known.get(version);
+  }
+  async function look() {
+    const mine = ++turn, version = build.value, game = current();
+    const fits = game !== null && await knows(version);
+    if (mine !== turn || over.open) return; // What is being asked about stays the same.
+    seen = fits ? {game, version} : null;
+    again.hidden = !fits;
+    find('load').classList.toggle('again', fits);
+  }
+  function ask() {
+    if (seen === null) return;
+    what.textContent = words;
+    stay.disabled = false;
+    fresh.disabled = true;
+    clearTimeout(wake);
+    wake = setTimeout(() => { fresh.disabled = false; }, 600);
+    over.showModal();
+  }
+  function start() {
+    if (!over.open || fresh.disabled || seen === null) return;
+    fresh.disabled = stay.disabled = true;
+    try {
+      localStorage.setItem(note, Date.now() + '|' + seen.game);
+      location.assign('./v/' + seen.version + '/');
+    } catch {
+      stay.disabled = false;
+      what.textContent = 'That did not work. Your game is still here.';
+    }
+  }
+  find('foot').append(again);
+  again.onclick = ask;
+  stay.onclick = () => over.close();
+  fresh.onclick = start;
+  over.onclose = () => { clearTimeout(wake); look(); };
+  build.addEventListener('change', look);
+  new MutationObserver(look).observe(build, {childList:true});
+  // Also when the browser brings this page back as it was. An answer that never reached the game does not wait for the next one.
+  window.addEventListener('pageshow', () => {
+    try { localStorage.removeItem(note); } catch {}
+    if (over.open) over.close();
+    look();
+  });
+})();
+</script>
+<!--/bite-new-game--></html>
