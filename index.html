@@ -210,7 +210,7 @@ body.brand-start #over > div {
   <div id="settings-pop" role="region" aria-label="Game settings" hidden>
     <div id="settings-head">Settings</div>
     <label for="build">Game version
-      <select id="build" aria-label="Game version"><option value="0.1.0-50e9f0f7">Latest · 0.1.0-50e9f0f7</option><option value="0.1.0-b4c455b8">0.1.0-b4c455b8</option><option value="0.1.0-871665d3">0.1.0-871665d3</option></select>
+      <select id="build" aria-label="Game version"><option value="0.2.0">Latest · 0.2.0</option><option value="0.1.0-b4c455b8">0.1.0-b4c455b8</option><option value="0.1.0-871665d3">0.1.0-871665d3</option></select>
     </label>
     <button id="install" type="button" hidden>Install app</button>
     <div id="settings-note">Bite of Legend · Solo Playtest</div>
@@ -233,7 +233,7 @@ body.brand-start #over > div {
   let pin = '';
   try { pin = localStorage.getItem('bite.solo.pin') || ''; } catch {}
   function populate(list) {
-    if (!Array.isArray(list) || !list.length || !list.every(v => /^\d+\.\d+\.\d+-[0-9a-f]{7,12}$/.test(v))) return;
+    if (!Array.isArray(list) || !list.length || !list.every(v => /^\d+\.\d+\.\d+(?:-[0-9a-f]{7,12})?$/.test(v))) return;
     picker.replaceChildren(...list.map((v, i) => new Option((i ? '' : 'Latest · ') + v, v)));
     if (list.includes(pin)) picker.value = pin;
     updateNote();
