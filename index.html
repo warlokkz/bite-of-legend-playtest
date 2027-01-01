@@ -227,14 +227,31 @@ body.brand-start #over > div {
   const settingsBtn = document.querySelector('#settings-btn');
   const settingsPop = document.querySelector('#settings-pop');
   const note = document.querySelector('#settings-note');
+  // Only the visible label carries the revision. Pins and URLs use the release number.
+  const labels = new Map();
+  const label = v => labels.get(v) || v;
+  const revisions = new Map();
+  function readRevision(v) {
+    if (v.includes('-') || revisions.has(v)) return;
+    revisions.set(v, fetch('./v/' + v + '/').then(r => r.ok ? r.text() : '')
+      .then(html => {
+        const match = html.match(/data-bite-version="([^"]+)" data-bite-build="([0-9a-f]{7,12})"/);
+        if (!match || match[1] !== v) return;
+        labels.set(v, v + '+' + match[2]);
+        const option = Array.from(picker.options).find(o => o.value === v);
+        if (option) option.text = (option.index ? '' : 'Latest · ') + label(v);
+        updateNote();
+      }).catch(() => revisions.delete(v)));
+  }
   const updateNote = () => {
-    if (note && picker && picker.value) note.textContent = 'Bite of Legend · ' + picker.value;
+    if (note && picker && picker.value) note.textContent = 'Bite of Legend · ' + label(picker.value);
   };
   let pin = '';
   try { pin = localStorage.getItem('bite.solo.pin') || ''; } catch {}
   function populate(list) {
     if (!Array.isArray(list) || !list.length || !list.every(v => /^\d+\.\d+\.\d+(?:-[0-9a-f]{7,12})?$/.test(v))) return;
-    picker.replaceChildren(...list.map((v, i) => new Option((i ? '' : 'Latest · ') + v, v)));
+    picker.replaceChildren(...list.map((v, i) => new Option((i ? '' : 'Latest · ') + label(v), v)));
+    list.forEach(readRevision);
     if (list.includes(pin)) picker.value = pin;
     updateNote();
   }
