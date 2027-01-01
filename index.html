@@ -1,108 +1,276 @@
-<!doctype html><html lang="en"><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bite of Legend</title><meta name="theme-color" content="#f3e8d0">
-<meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="art/icon-180.png"><link rel="icon" href="art/favicon-32.png">
+<title>Bite of Legend</title>
+<meta name="description" content="Hunt monsters, carve the catch, and cook for your village.">
+<meta name="theme-color" content="#14232c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bite of Legend">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="art/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="art/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="art/favicon-64.png">
 <style>
-:root{--paper:#f5ebd5 url(art/paper.webp) 0 0/210px;--ink:#3a2216;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
-body{margin:0;color:var(--ink);background:var(--paper)}button,select{cursor:pointer;font:600 15px Georgia;color:inherit}
 @font-face { font-family: "Village Title"; src: url(data:font/woff2;base64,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) format("woff2") }
-#load { position: fixed; inset: 0; container: page / size; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; background: var(--paper); transition: opacity .8s ease;
-  padding: calc(14px + var(--t)) calc(6px + var(--r)) calc(4px + var(--b)) calc(6px + var(--l)) }
-#load::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 16vmin #b07a3426; pointer-events: none }
-#load.gone, #next.gone { opacity: 0; pointer-events: none }
-/* Everything here is measured from the page itself (cqw, cqh) and not from the screen, so the whole page can be turned. Lying: the drawing stands on the lower edge as wide or as
-   high as the page allows, name and button have the empty paper at the upper left. */
-h1, #sky, #foot { --u: min(100cqw / 960, 100cqh / 480, 2.6px); --air: calc(100cqh - 480 * var(--u)); --side: calc(100cqw - 960 * var(--u)) }
-h1 { order: 1; flex: none; z-index: 1; font-size: 0; margin: calc(.45 * var(--air) + 26 * var(--u)) 0 0 calc(.35 * var(--side) + 24 * var(--u)) }
-h1 img { width: calc(330 * var(--u)); height: auto; aspect-ratio: 1223 / 179 }
-#sky img, h1 img { opacity: 0; transition: opacity .4s ease }
-#sky img.on, h1 img.on { opacity: 1 } .same :is(#sky, h1) img { transition: none }
-#grow { position: absolute; opacity: 0; transition: opacity .4s ease } #load.asked:not(.turned) #grow { opacity: 1 } #load.asked:not(.turned) #path { opacity: .3 }
-#sky { position: absolute; right: calc(6px + var(--r)); bottom: calc(4px + .6 * var(--b)); width: calc(960 * var(--u)); height: calc(480 * var(--u)) }
-#sky div { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: 0; height: 0; transform-origin: 0 0 }
-#sky :is(img, i) { position: absolute }
-.far { --x: 504; --y: 440 } .yard { display: none } .path { --x: 500; --y: 454 } .home { --x: 232; --y: 454 } .haul { --x: 818; --y: 454 } .meal { --x: 500; --y: 454 }
-#house { left: calc(-466.50 * var(--u)); top: calc(-443.00 * var(--u)); width: calc(936.00 * var(--u)); height: calc(475.50 * var(--u)) }
-.yard img, #path, #grow { left: calc(-470.77 * var(--u)); top: calc(-9.69 * var(--u)); width: calc(923.85 * var(--u)); height: calc(16.92 * var(--u)) }
-#prey { left: calc(9.23 * var(--u)); top: calc(-115.00 * var(--u)); width: calc(358.85 * var(--u)); height: calc(121.15 * var(--u)) }
-#two { left: calc(-44.23 * var(--u)); top: calc(-153.85 * var(--u)); width: calc(88.08 * var(--u)); height: calc(155.77 * var(--u)) }
-#one { left: calc(-119.62 * var(--u)); top: calc(-166.54 * var(--u)); width: calc(154.23 * var(--u)); height: calc(168.46 * var(--u)) }
-#meal { left: calc(-175.00 * var(--u)); top: calc(-276.92 * var(--u)); width: calc(433.08 * var(--u)); height: calc(279.23 * var(--u)) }
-#fire { left: calc(-158.46 * var(--u)); top: calc(-116.31 * var(--u)); width: calc(36.54 * var(--u)); height: calc(20.77 * var(--u)) }
-#steam { left: calc(-156.62 * var(--u)); top: calc(-229.15 * var(--u)); width: calc(34.62 * var(--u)); height: calc(101.15 * var(--u)) }
-/* A little life, six pictures a second as in an old paper theatre: one walks, one leans into the rope and the tail gives way, fire and steam rise. Only `transform` and `opacity`, and no
-   steps(): this way the phone moves them on its own, also while the page is busy (Safari gives steps() to the page). So each picture is two equal key frames, and between them a jump. */
-#sky i { overflow: hidden; opacity: 0; transition: opacity .4s ease }
-#sky i::before { content: ""; position: absolute; left: 0; top: 0; width: 300%; height: 100%; background-size: 100% 100%; background-repeat: no-repeat; will-change: transform }
-#meal.on ~ i { opacity: 1 }
-#steam::before { background-image: url(art/steam.webp); animation: turn .72s linear infinite }
-#fire::before { background-image: url(art/fire.webp); animation: turn .42s linear infinite }
-#one { transform-origin: 78% 100%; will-change: transform; animation: bob .62s linear infinite alternate }
-#two { transform-origin: 50% 100%; will-change: transform; animation: lean 1.24s linear infinite alternate }
-#prey { will-change: transform; animation: drag 1.24s linear infinite alternate }
-@keyframes turn { 0%, 33.33233% { transform: translateX(0%) } 33.33333%, 66.66567% { transform: translateX(-33.3333%) } 66.66667%, 100% { transform: translateX(-66.6667%) } }
-@keyframes bob { 0%, 24.999% { transform: translateY(calc(0 * var(--u))) rotate(0deg) } 25%, 49.999% { transform: translateY(calc(-0.567 * var(--u))) rotate(0.2deg) } 50%, 74.999% { transform: translateY(calc(-1.13 * var(--u))) rotate(0.4deg) } 75%, 100% { transform: translateY(calc(-1.7 * var(--u))) rotate(0.6deg) } }
-@keyframes lean { 0%, 14.28471% { transform: rotate(0.7deg) } 14.28571%, 28.57043% { transform: rotate(0.4deg) } 28.57143%, 42.85614% { transform: rotate(0.1deg) } 42.85714%, 57.14186% { transform: rotate(-0.2deg) } 57.14286%, 71.42757% { transform: rotate(-0.5deg) } 71.42857%, 85.71329% { transform: rotate(-0.8deg) } 85.71429%, 100% { transform: rotate(-1.1deg) } }
-@keyframes drag { 0%, 14.28471% { transform: translateX(calc(1.4 * var(--u))) } 14.28571%, 28.57043% { transform: translateX(calc(0.833 * var(--u))) } 28.57143%, 42.85614% { transform: translateX(calc(0.267 * var(--u))) } 42.85714%, 57.14186% { transform: translateX(calc(-0.3 * var(--u))) } 57.14286%, 71.42757% { transform: translateX(calc(-0.867 * var(--u))) } 71.42857%, 85.71329% { transform: translateX(calc(-1.43 * var(--u))) } 85.71429%, 100% { transform: translateX(calc(-2 * var(--u))) } }
-#foot { position: relative; order: 2; flex: none; z-index: 1; margin: clamp(2px, 1.6cqh, 26px) 0 auto calc(.35 * var(--side) + 14 * var(--u)); max-width: calc(100cqw - 20px); display: flex; flex-direction: column; align-items: flex-start; text-align: left }
-/* On its side the line stands just above the roof. */
-#line { margin: -5px 0 7px; font-size: 17px; font-weight: 600; text-wrap: balance }
-#line:empty { display: none }
-#go { position: relative; width: clamp(204px, 16cqw, 250px); min-height: 70px; margin: 0; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--ink) } :root:not(.same) #load.asked #go { transition: width .35s ease }
-#load:is(.asked:not(.turned), .app, .out, .back, .join) #go { width: 286px }
-#go::before, #go u { content: ""; background: url(art/stroke.webp) center / 100% 100% no-repeat }
-#go::before { position: absolute; inset: 0; opacity: .24 }
-/* The paint soaks in from the left. Its window goes to the right and the paint inside it back by as much, so it stands still: two plain movements that the phone
-   makes by itself. --full: 0 to 1, --pace: how long the paint takes to get there. */
-.fill { --full: 1; position: absolute; inset: 0 -18% 0 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 84.7%, #0000); mask: linear-gradient(90deg, #000 84.7%, #0000); transform: translateX(calc((var(--full) - 1) * 100%)) }
-.fill u { position: absolute; inset: 0 15.254% 0 0; transform: translateX(calc((1 - var(--full)) * 118%)) }
-.fill, .fill u { will-change: transform; transition: transform var(--pace, .35s) var(--gait, ease-out) }
-#go :is(b, small) { position: relative; left: -4% }
-#go b { display: block; white-space: nowrap; font: 400 38px/66px "Village Title", Palatino, Georgia, serif; -webkit-text-stroke: .4px }#load { --more: 0px } #load.app:not(.asked) { --more: 80px } #load.out { --more: 40px } #load.back { --more: 44px } #load:has(#line:not(:empty)) { --more: 60px }
-@container page (orientation: portrait) {
-  h1, #sky, #foot { --w: min(64cqw, 28cqh, 460px); --u: min(100cqw / 540, (100cqh - .547 * var(--w) - 142px - var(--more)) / 620, 1.7px) }
-  h1 { align-self: center; margin: auto 0 0 } #line { margin: 0 0 6px; font-size: 18px }
-  h1 img { width: var(--w); aspect-ratio: 863 / 472 }
-  #sky { order: 2; flex: none; align-self: center; position: relative; right: auto; bottom: auto; width: calc(540 * var(--u)); height: calc(620 * var(--u)); margin: auto 0 0 }
-  .far { --x: 264; --y: 390; transform: scale(0.87) } .yard { --x: 330; --y: 440; display: block } .path { --x: 270; --y: 612 } .home { --x: 150; --y: 612 } .haul { --x: 330; --y: 612 } .meal { --x: 236; --y: 440 }
-  #house { -webkit-clip-path: polygon(16.6% 0, 83.1% 0, 83.1% 53%, 81.8% 53%, 81.8% 100%, 17.5% 100%, 17.5% 53%, 16.6% 53%); clip-path: polygon(16.6% 0, 83.1% 0, 83.1% 53%, 81.8% 53%, 81.8% 100%, 17.5% 100%, 17.5% 53%, 16.6% 53%) }
-  #foot { order: 3; align-self: center; align-items: center; text-align: center; margin: 6px 0 auto; padding-bottom: 30px }
-  #go { width: 226px; min-height: 80px } #go b { font-size: 42px; line-height: 76px } #load:is(.asked:not(.turned), .back) #go b { padding-top: 13px }
-  #ver { left: 50%; right: auto; top: auto; bottom: calc(2px + var(--b)); transform: translateX(-50%) }
+:root {
+  --paper: #f7ecd7;
+  --ink: #24160e;
+  --dim: #5e4433;
+  --storm: #14232c;
+  --gold: #ebb750;
+  --gold-deep: #c98624;
+  --t: env(safe-area-inset-top, 0px);
+  --r: env(safe-area-inset-right, 0px);
+  --b: env(safe-area-inset-bottom, 0px);
+  --l: env(safe-area-inset-left, 0px);
 }
-#shelf{position:fixed;right:calc(12px + var(--r));top:calc(10px + var(--t));z-index:4;display:flex;gap:6px}
-#shelf>*{border:1px solid #56321566;border-radius:22px;background:#fffaeeeb;padding:9px 12px}
-#go{cursor:pointer}#go:hover{filter:saturate(1.4)}
-@media(orientation:portrait){#shelf{top:auto;bottom:calc(5px + var(--b));right:50%;transform:translateX(50%);white-space:nowrap}#foot{padding-bottom:46px}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
-</style><div id="load">
-  <h1><picture><source media="(orientation: portrait)" srcset="art/title_tall.webp"><img src="art/title.webp" alt="Bite of Legend" fetchpriority="high" onload="this.className='on'"></picture></h1>
-  <div id="sky" aria-hidden="true">
-    <div class="far"><img id="house" alt="" src="art/house.webp" onload="this.className='on'"></div>
-    <div class="yard"><img alt="" src="art/path.webp" onload="this.className='on'"></div>
-    <div class="path"><img id="path" alt="" src="art/path.webp" onload="this.className='on'"><b id="grow"><b class="fill"><u></u></b></b></div>
-    <div class="haul"><img id="prey" alt="" src="art/drake.webp" onload="this.className='on'"><img id="two" alt="" src="art/two.webp" onload="this.className='on'"></div>
-    <div class="home"><img id="one" alt="" src="art/one.webp" onload="this.className='on'"></div>
-    <div class="meal"><img id="meal" alt="" src="art/meal.webp" onload="this.className='on'"><i id="fire"></i><i id="steam"></i></div>
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+  background: var(--storm); color: var(--ink);
+  font: 500 16px/1.4 Georgia, Palatino, serif;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#brand-backdrop {
+  position: fixed; inset: 0; z-index: 0; background: var(--storm); pointer-events: none;
+}
+#brand-backdrop img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center center;
+}
+#brand-mist {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 44% 24% at 50% 85%, rgba(252, 243, 222, 0.56) 0%, rgba(252, 243, 222, 0.20) 56%, rgba(252, 243, 222, 0) 100%),
+    linear-gradient(180deg, rgba(14, 24, 31, 0.22) 0%, rgba(14, 24, 31, 0) 14%);
+}
+#load {
+  --more: 0px;
+  position: fixed; inset: 0; z-index: 2; container: page / size;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: calc(10px + var(--t)) calc(18px + var(--r)) calc(max(12px, var(--b)) + 2px) calc(18px + var(--l));
+  pointer-events: none;
+}
+#brand-title {
+  margin: 0 0 6px; padding: 0;
+  font: 400 clamp(38px, 12.5cqh, 76px)/0.98 "Village Title", Palatino, Georgia, serif;
+  letter-spacing: 0.01em; color: #1d140e; text-align: center; white-space: nowrap;
+  text-shadow:
+    0 1px 0 rgba(255, 249, 232, 0.96),
+    0 0 14px rgba(255, 246, 222, 0.95),
+    0 2px 24px rgba(249, 235, 200, 0.85);
+  pointer-events: none;
+}
+#foot {
+  display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 10px;
+  pointer-events: auto;
+}
+#go {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-width: clamp(148px, 20cqw, 220px); min-height: clamp(44px, 11cqh, 58px);
+  padding: 0 clamp(26px, 3.6cqw, 42px);
+  border: 1.5px solid rgba(112, 66, 18, 0.45); border-radius: 999px;
+  background:
+    radial-gradient(ellipse 85% 95% at 50% 25%, rgba(255, 238, 178, 0.72) 0%, rgba(255, 238, 178, 0) 70%),
+    linear-gradient(180deg, #f3cd75 0%, #e6ae47 58%, #cf8f2a 100%);
+  box-shadow:
+    0 4px 16px rgba(42, 24, 10, 0.34),
+    0 0 0 4px rgba(250, 236, 202, 0.46),
+    inset 0 1px 0 rgba(255, 248, 220, 0.82);
+  color: #21140c; cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+#go b {
+  font: 700 clamp(20px, 5.2cqh, 28px)/1 "Village Title", Palatino, Georgia, serif;
+  letter-spacing: 0.08em; -webkit-text-stroke: 0.25px rgba(33, 20, 12, 0.35);
+}
+#go:hover { filter: brightness(1.06) saturate(1.08); transform: translateY(-1px); }
+#go:active { transform: translateY(1px) scale(0.985); filter: brightness(0.98); }
+#go:focus-visible, #settings-btn:focus-visible, #settings-pop select:focus-visible, #install:focus-visible {
+  outline: 3px solid #67d3f2; outline-offset: 3px;
+}
+/* Harmonize the injected playtest_home.html New game button and confirmation dialog. */
+body.brand-start #again {
+  min-height: clamp(44px, 11cqh, 58px); margin: 0; padding: 0 20px;
+  border: 1.5px solid rgba(58, 34, 22, 0.36); border-radius: 999px;
+  background: rgba(252, 245, 228, 0.90); color: #2b1b11;
+  box-shadow: 0 3px 12px rgba(34, 20, 10, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  font: 600 clamp(14px, 3.6cqh, 17px)/1 Georgia, Palatino, serif;
+  white-space: nowrap; cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+body.brand-start #again:hover { background: rgba(255, 251, 240, 0.98); transform: translateY(-1px); }
+body.brand-start #over > div {
+  background: var(--paper); border: 1.5px solid rgba(184, 137, 60, 0.55);
+  color: var(--ink);
+}
+/* Top-right antique brass Settings gear + translucent parchment popover */
+#settings-wrap {
+  position: fixed; z-index: 6;
+  top: max(12px, var(--t)); right: max(12px, var(--r));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+#settings-btn {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid rgba(235, 183, 80, 0.58);
+  background: rgba(18, 30, 39, 0.58);
+  color: #e8b85b; cursor: pointer;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 232, 176, 0.28);
+  transition: transform 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+#settings-btn:hover {
+  background: rgba(24, 42, 54, 0.80); border-color: rgba(235, 183, 80, 0.88);
+}
+#settings-btn[aria-expanded="true"] svg { transform: rotate(45deg); }
+#settings-btn svg { width: 24px; height: 24px; transition: transform 0.22s ease; }
+#settings-pop {
+  width: min(272px, calc(100vw - 24px - var(--l) - var(--r)));
+  padding: 14px 16px 15px; border-radius: 16px;
+  background: rgba(247, 237, 216, 0.95); color: var(--ink);
+  border: 1.5px solid rgba(184, 137, 60, 0.58);
+  box-shadow: 0 14px 36px rgba(9, 16, 22, 0.52), inset 0 1px 0 rgba(255, 252, 240, 0.85);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  display: flex; flex-direction: column; gap: 10px;
+}
+#settings-pop[hidden] { display: none; }
+#settings-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font: 400 20px/1.1 "Village Title", Palatino, Georgia, serif; color: var(--ink);
+}
+#settings-pop label {
+  display: flex; flex-direction: column; gap: 5px;
+  font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim);
+}
+#build {
+  width: 100%; min-height: 40px; padding: 6px 10px;
+  border: 1px solid rgba(90, 56, 28, 0.36); border-radius: 10px;
+  background: #fffaf0; color: var(--ink);
+  font: 600 14px/1.2 Georgia, Palatino, serif; cursor: pointer;
+}
+#install {
+  width: 100%; min-height: 40px; padding: 6px 12px;
+  border: 1px solid rgba(112, 66, 18, 0.42); border-radius: 10px;
+  background: linear-gradient(180deg, #f3cd75 0%, #e4ab45 100%); color: #24160e;
+  font: 700 14px/1.2 system-ui, sans-serif; cursor: pointer;
+}
+#install[hidden] { display: none; }
+#settings-note {
+  font: 500 12px/1.35 system-ui, sans-serif; color: var(--dim);
+  border-top: 1px solid rgba(90, 56, 28, 0.16); padding-top: 8px;
+}
+@media (orientation: landscape) and (max-height: 440px) {
+  #load { padding-bottom: max(10px, var(--b)); }
+  #brand-title { font-size: clamp(36px, 12.2cqh, 52px); margin-bottom: 4px; }
+  #go { min-width: 146px; min-height: 44px; padding: 0 28px; }
+  #go b { font-size: 22px; }
+  body.brand-start #again { min-height: 44px; padding: 0 18px; font-size: 15px; }
+}
+@media (orientation: portrait) {
+  #brand-backdrop img { object-position: center center; }
+  #brand-mist {
+    background:
+      radial-gradient(ellipse 92% 13% at 50% 78%, rgba(252, 243, 222, 0.54) 0%, rgba(252, 243, 222, 0.16) 62%, rgba(252, 243, 222, 0) 100%),
+      linear-gradient(180deg, rgba(14, 24, 31, 0.20) 0%, rgba(14, 24, 31, 0) 12%);
+  }
+  #load {
+    justify-content: flex-start;
+    padding-top: 71.5cqh;
+    padding-bottom: max(16px, var(--b));
+  }
+  #brand-title {
+    font-size: clamp(36px, 11.4cqw, 52px); margin-bottom: 8px;
+  }
+  #foot { flex-direction: row; gap: 10px; }
+  #go { min-width: 152px; min-height: 46px; padding: 0 28px; }
+  #go b { font-size: 22px; }
+  body.brand-start #again { min-height: 44px; padding: 0 18px; font-size: 14.5px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #go, body.brand-start #again, #settings-btn, #settings-btn svg { transition: none !important; }
+}
+</style>
+</head>
+<body class="brand-start">
+<picture id="brand-backdrop" aria-hidden="true">
+  <source media="(orientation: portrait)" srcset="art/keyart_portrait_9x16_clean.webp">
+  <img src="art/keyart_landscape_21x9_clean.webp" alt="" fetchpriority="high" decoding="sync">
+</picture>
+<div id="brand-mist" aria-hidden="true"></div>
+<div id="settings-wrap">
+  <button id="settings-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings-pop">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.48-.41h-3.84a.5.5 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.3.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+    </svg>
+  </button>
+  <div id="settings-pop" role="region" aria-label="Game settings" hidden>
+    <div id="settings-head">Settings</div>
+    <label for="build">Game version
+      <select id="build" aria-label="Game version"><option value="0.1.0-e7fd566b">Latest · 0.1.0-e7fd566b</option><option value="0.1.0-7e5da009">0.1.0-7e5da009</option><option value="0.1.0-e763c834">0.1.0-e763c834</option></select>
+    </label>
+    <button id="install" type="button" hidden>Install app</button>
+    <div id="settings-note">Bite of Legend · Solo Playtest</div>
   </div>
-<div id="foot"><button id="go"><i class="fill"><u></u></i><b>Play</b></button></div></div>
-<div id="shelf"><button id="install" hidden>Install</button><select id="build" aria-label="Game version"><option value="0.1.0-e7fd566b">Latest · 0.1.0-e7fd566b</option><option value="0.1.0-7e5da009">0.1.0-7e5da009</option><option value="0.1.0-e763c834">0.1.0-e763c834</option></select></div>
+</div>
+<div id="load">
+  <h1 id="brand-title">Bite of Legend</h1>
+  <div id="foot"><button id="go"><b>PLAY</b></button></div>
+</div>
 <script>
-const picker=document.querySelector('#build'),add=document.querySelector('#install')
-let pin=''
-try{pin=localStorage.getItem('bite.solo.pin')}catch{}
-function populate(list){
- if(!Array.isArray(list)||!list.length||!list.every(v=>/^\d+\.\d+\.\d+-[0-9a-f]{7,12}$/.test(v)))return
- picker.replaceChildren(...list.map((v,i)=>new Option((i?'':'Latest · ')+v,v)))
- if(list.includes(pin))picker.value=pin
-}
-populate(Array.from(picker.options,o=>o.value))
-fetch('versions.json',{cache:'no-store'}).then(r=>r.json()).then(populate).catch(()=>{})
-picker.onchange=()=>{pin=picker.selectedIndex?picker.value:'';try{localStorage.setItem('bite.solo.pin',pin)}catch{}}
-document.querySelector('#go').onclick=()=>location.assign('./v/'+picker.value+'/')
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();add.hidden=false;add.onclick=()=>{e.prompt();add.hidden=true}})
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
-</script><!--bite-new-game--><style>
+(() => {
+  const picker = document.querySelector('#build');
+  const add = document.querySelector('#install');
+  const settingsBtn = document.querySelector('#settings-btn');
+  const settingsPop = document.querySelector('#settings-pop');
+  const note = document.querySelector('#settings-note');
+  const updateNote = () => {
+    if (note && picker && picker.value) note.textContent = 'Bite of Legend · ' + picker.value;
+  };
+  let pin = '';
+  try { pin = localStorage.getItem('bite.solo.pin') || ''; } catch {}
+  function populate(list) {
+    if (!Array.isArray(list) || !list.length || !list.every(v => /^\d+\.\d+\.\d+-[0-9a-f]{7,12}$/.test(v))) return;
+    picker.replaceChildren(...list.map((v, i) => new Option((i ? '' : 'Latest · ') + v, v)));
+    if (list.includes(pin)) picker.value = pin;
+    updateNote();
+  }
+  populate(Array.from(picker.options, o => o.value));
+  fetch('versions.json', { cache: 'no-store' }).then(r => r.json()).then(populate).catch(() => {});
+  picker.onchange = () => {
+    pin = picker.selectedIndex ? picker.value : '';
+    try { localStorage.setItem('bite.solo.pin', pin); } catch {}
+    updateNote();
+  };
+  document.querySelector('#go').onclick = () => location.assign('./v/' + picker.value + '/');
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    add.hidden = false;
+    add.onclick = () => { e.prompt(); add.hidden = true; };
+  });
+  const setOpen = open => {
+    settingsPop.hidden = !open;
+    settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  settingsBtn.onclick = e => {
+    e.stopPropagation();
+    setOpen(settingsPop.hidden);
+  };
+  document.addEventListener('click', e => {
+    if (!settingsPop.hidden && !settingsPop.contains(e.target) && !settingsBtn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !settingsPop.hidden) { setOpen(false); settingsBtn.focus(); }
+  });
+  updateNote();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+<!--bite-new-game--><style>
 #again{min-height:46px;margin:8px 0 0 4px;padding:0 22px;border:1px solid #56321566;border-radius:23px;background:#fffaeeeb;font:600 17px Georgia}
 #again[hidden]{display:none}
 #over{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:#3a221666;color:var(--ink);
