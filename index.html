@@ -89,7 +89,8 @@ html, body {
 }
 #go:hover { filter: brightness(1.06) saturate(1.08); transform: translateY(-1px); }
 #go:active { transform: translateY(1px) scale(0.985); filter: brightness(0.98); }
-#go:focus-visible, #settings-btn:focus-visible, #settings-pop select:focus-visible, #install:focus-visible {
+#go:focus-visible, #settings-btn:focus-visible, #settings-pop select:focus-visible, #install:focus-visible,
+.pwa-btn:focus-visible, .pwa-dismiss:focus-visible {
   outline: 3px solid #67d3f2; outline-offset: 3px;
 }
 /* Harmonize the injected playtest_home.html New game button and confirmation dialog. */
@@ -163,12 +164,183 @@ body.brand-start #over > div {
   font: 500 12px/1.35 system-ui, sans-serif; color: var(--dim);
   border-top: 1px solid rgba(90, 56, 28, 0.16); padding-top: 8px;
 }
+/* Chrome-first mobile non-PWA install guide (parchment & brass) */
+#pwa-guide[hidden], .pwa-panel[hidden], #pwa-android-prompt[hidden], #pwa-android-steps[hidden] { display: none !important; }
+#pwa-guide {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(14px + var(--t)) calc(14px + var(--r)) calc(14px + var(--b)) calc(14px + var(--l));
+  background: rgba(12, 22, 29, 0.44);
+  backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+}
+#pwa-guide.is-ios-chrome {
+  align-items: flex-start; justify-content: center;
+  padding-top: calc(18px + var(--t));
+}
+#pwa-guide.is-android {
+  align-items: flex-end; justify-content: center;
+  padding-bottom: calc(18px + var(--b));
+}
+.pwa-panel {
+  position: relative;
+  width: min(356px, 100%);
+  padding: 18px 18px 15px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fcf4e3 0%, #f5e6c8 100%);
+  color: var(--ink);
+  border: 2px solid #c99b4a;
+  box-shadow:
+    0 18px 44px rgba(8, 15, 22, 0.56),
+    inset 0 0 0 1px rgba(255, 251, 240, 0.85),
+    inset 0 0 0 4px rgba(196, 146, 62, 0.16);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-align: left;
+  -webkit-user-select: text; user-select: text;
+}
+.pwa-panel::before {
+  content: "";
+  position: absolute; inset: 4px;
+  border: 1px solid rgba(184, 137, 60, 0.34);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.pwa-pointer {
+  position: absolute;
+  top: -11px; right: 26px;
+  width: 20px; height: 20px;
+  background: #fcf4e3;
+  border-top: 2px solid #c99b4a;
+  border-left: 2px solid #c99b4a;
+  transform: rotate(45deg);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  box-shadow: -3px -3px 8px rgba(8, 15, 22, 0.16);
+  pointer-events: none;
+}
+.pwa-head {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.pwa-icon {
+  flex: 0 0 auto;
+  width: 56px; height: 56px;
+  border-radius: 13px;
+  object-fit: cover;
+  border: 1.5px solid rgba(184, 137, 60, 0.68);
+  box-shadow: 0 3px 10px rgba(36, 22, 14, 0.26);
+  background: var(--storm);
+}
+.pwa-heading { min-width: 0; }
+.pwa-title {
+  margin: 0 0 3px;
+  font: 700 19px/1.15 "Village Title", Palatino, Georgia, serif;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.pwa-sub {
+  margin: 0;
+  font: 500 12.5px/1.32 system-ui, -apple-system, sans-serif;
+  color: var(--dim);
+}
+.pwa-actions {
+  display: flex; flex-direction: column; gap: 9px;
+}
+.pwa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 44px; padding: 0 18px;
+  border-radius: 999px;
+  font: 700 15px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+}
+.pwa-btn-primary {
+  border: 1.5px solid rgba(112, 66, 18, 0.52);
+  background:
+    radial-gradient(ellipse 85% 95% at 50% 22%, rgba(255, 240, 186, 0.72) 0%, rgba(255, 240, 186, 0) 70%),
+    linear-gradient(180deg, #f3cd75 0%, #e6ae47 58%, #cf8f2a 100%);
+  color: #21140c;
+  box-shadow: 0 4px 12px rgba(42, 24, 10, 0.24), inset 0 1px 0 rgba(255, 248, 220, 0.85);
+}
+.pwa-btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.pwa-btn-primary:active { transform: translateY(1px) scale(0.985); }
+.pwa-btn-secondary {
+  border: 1.25px solid rgba(94, 68, 51, 0.44);
+  background: rgba(255, 251, 240, 0.78);
+  color: var(--ink);
+  font-weight: 600;
+}
+.pwa-btn-secondary:hover { background: rgba(255, 253, 246, 0.96); }
+.pwa-btn svg { flex: 0 0 auto; width: 19px; height: 19px; }
+.pwa-steps {
+  list-style: none; margin: 0 0 10px; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.pwa-steps li {
+  display: flex; align-items: center; gap: 9px;
+  font: 500 13px/1.3 system-ui, -apple-system, sans-serif;
+  color: #2c1b10;
+}
+.pwa-step-num {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid #b8893c;
+  background: #fff9ec;
+  color: #5a3a18;
+  font: 700 12.5px/1 system-ui, -apple-system, sans-serif;
+}
+.pwa-step-copy {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px;
+  min-width: 0;
+}
+.pwa-step-glyph {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: rgba(235, 183, 80, 0.20);
+  border: 1px solid rgba(184, 137, 60, 0.45);
+  color: #3a2312;
+  vertical-align: middle;
+}
+.pwa-step-glyph svg { width: 14px; height: 14px; }
+.pwa-dismiss {
+  display: block; width: 100%; margin: 10px 0 0; padding: 6px 8px 2px;
+  border: 0; background: none;
+  color: var(--dim);
+  font: 600 12.5px/1.2 system-ui, -apple-system, sans-serif;
+  text-align: center; cursor: pointer;
+}
+.pwa-dismiss:hover { color: var(--ink); text-decoration: underline; }
 @media (orientation: landscape) and (max-height: 440px) {
   #load { padding-bottom: max(10px, var(--b)); }
   #brand-title { font-size: clamp(36px, 12.2cqh, 52px); margin-bottom: 4px; }
   #go { min-width: 146px; min-height: 44px; padding: 0 28px; }
   #go b { font-size: 22px; }
   body.brand-start #again { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  #pwa-guide { padding: calc(10px + var(--t)) calc(14px + var(--r)) calc(10px + var(--b)) calc(14px + var(--l)); }
+  #pwa-guide.is-ios-chrome { padding-top: calc(16px + var(--t)); }
+  #pwa-guide.is-android { align-items: center; padding-bottom: calc(10px + var(--b)); }
+  .pwa-panel { width: min(620px, 100%); padding: 12px 16px 10px; }
+  .pwa-panel[data-state="non-chrome"] { width: min(440px, 100%); }
+  .pwa-panel[data-state="non-chrome"] .pwa-actions { flex-direction: row; }
+  .pwa-head { margin-bottom: 9px; gap: 10px; }
+  .pwa-icon { width: 42px; height: 42px; border-radius: 10px; }
+  .pwa-title { font-size: 17px; }
+  .pwa-sub { font-size: 12px; }
+  .pwa-steps {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; margin-bottom: 6px;
+  }
+  .pwa-steps.pwa-steps-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pwa-steps li {
+    flex-direction: column; align-items: flex-start; gap: 4px;
+    padding: 7px 9px; border-radius: 10px;
+    background: rgba(255, 250, 238, 0.58);
+    border: 1px solid rgba(184, 137, 60, 0.28);
+    font-size: 11.5px; line-height: 1.25;
+  }
+  .pwa-step-num { width: 20px; height: 20px; font-size: 11px; }
+  .pwa-dismiss { margin-top: 6px; padding: 4px 8px 0; }
 }
 @media (orientation: portrait) {
   #brand-backdrop img { object-position: center center; }
@@ -191,7 +363,7 @@ body.brand-start #over > div {
   body.brand-start #again { min-height: 44px; padding: 0 18px; font-size: 14.5px; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #go, body.brand-start #again, #settings-btn, #settings-btn svg { transition: none !important; }
+  #go, body.brand-start #again, #settings-btn, #settings-btn svg, .pwa-btn { transition: none !important; }
 }
 </style>
 </head>
@@ -219,6 +391,102 @@ body.brand-start #over > div {
 <div id="load">
   <h1 id="brand-title">Bite of Legend</h1>
   <div id="foot"><button id="go"><b>PLAY</b></button></div>
+</div>
+<div id="pwa-guide" role="dialog" aria-modal="true" aria-labelledby="pwa-non-chrome-title" hidden>
+  <section id="pwa-non-chrome" class="pwa-panel" data-state="non-chrome" hidden>
+    <div class="pwa-head">
+      <img class="pwa-icon" src="art/icon-180.png" alt="Bite of Legend icon" width="56" height="56">
+      <div class="pwa-heading">
+        <h2 class="pwa-title" id="pwa-non-chrome-title">Open in Chrome to Play</h2>
+        <p class="pwa-sub">Safari isn't supported — Chrome gives full-screen &amp; smooth performance</p>
+      </div>
+    </div>
+    <div class="pwa-actions">
+      <button id="pwa-open-chrome" class="pwa-btn pwa-btn-primary" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#ea4335"/>
+          <path d="M12 12L20.66 7A10 10 0 0 1 12 22Z" fill="#fbbc05"/>
+          <path d="M12 12L12 22A10 10 0 0 1 3.34 7Z" fill="#34a853"/>
+          <path d="M12 7h9.5A10 10 0 0 0 3.34 7L7.67 14.5Z" fill="#ea4335"/>
+          <circle cx="12" cy="12" r="4.6" fill="#fff"/>
+          <circle cx="12" cy="12" r="3.6" fill="#4285f4"/>
+        </svg>
+        <span>Open in Chrome</span>
+      </button>
+      <button id="pwa-copy-link" class="pwa-btn pwa-btn-secondary" type="button">Copy Link</button>
+    </div>
+    <button class="pwa-dismiss" type="button" data-pwa-dismiss>Continue Anyway</button>
+  </section>
+
+  <section id="pwa-ios-chrome" class="pwa-panel" data-state="ios-chrome" hidden>
+    <div class="pwa-pointer" aria-hidden="true"></div>
+    <div class="pwa-head">
+      <img class="pwa-icon" src="art/icon-180.png" alt="Bite of Legend icon" width="56" height="56">
+      <div class="pwa-heading">
+        <h2 class="pwa-title" id="pwa-ios-chrome-title">Install for Full-Screen Play</h2>
+        <p class="pwa-sub">No browser bars · Launches like a native app</p>
+      </div>
+    </div>
+    <ol class="pwa-steps">
+      <li>
+        <span class="pwa-step-num" aria-hidden="true">1</span>
+        <span class="pwa-step-copy">Tap Share
+          <span class="pwa-step-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/><path d="m7 8 5-5 5 5"/>
+              <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>
+            </svg>
+          </span>
+          in Chrome's top-right bar</span>
+      </li>
+      <li>
+        <span class="pwa-step-num" aria-hidden="true">2</span>
+        <span class="pwa-step-copy">Tap "Add to Home Screen"
+          <span class="pwa-step-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M12 8v8"/><path d="M8 12h8"/>
+            </svg>
+          </span>
+        </span>
+      </li>
+      <li>
+        <span class="pwa-step-num" aria-hidden="true">3</span>
+        <span class="pwa-step-copy">Tap "Add", then open from your Home Screen</span>
+      </li>
+    </ol>
+    <button class="pwa-dismiss" type="button" data-pwa-dismiss>Continue in Browser</button>
+  </section>
+
+  <section id="pwa-android-chrome" class="pwa-panel" data-state="android-chrome" hidden>
+    <div class="pwa-head">
+      <img class="pwa-icon" src="art/icon-180.png" alt="Bite of Legend icon" width="56" height="56">
+      <div class="pwa-heading">
+        <h2 class="pwa-title" id="pwa-android-chrome-title">Install Bite of Legend</h2>
+        <p class="pwa-sub">Full-screen play · Instant home screen launch</p>
+      </div>
+    </div>
+    <div id="pwa-android-prompt" class="pwa-actions" hidden>
+      <button id="pwa-install-btn" class="pwa-btn pwa-btn-primary" type="button">Install App</button>
+    </div>
+    <ol id="pwa-android-steps" class="pwa-steps pwa-steps-2">
+      <li>
+        <span class="pwa-step-num" aria-hidden="true">1</span>
+        <span class="pwa-step-copy">Tap the
+          <span class="pwa-step-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
+            </svg>
+          </span>
+          Menu in Chrome</span>
+      </li>
+      <li>
+        <span class="pwa-step-num" aria-hidden="true">2</span>
+        <span class="pwa-step-copy">Tap "Install app" or "Add to Home screen"</span>
+      </li>
+    </ol>
+    <button class="pwa-dismiss" type="button" data-pwa-dismiss>Continue in Browser</button>
+  </section>
 </div>
 <script>
 (() => {
@@ -263,15 +531,163 @@ body.brand-start #over > div {
     updateNote();
   };
   document.querySelector('#go').onclick = () => location.assign('./v/' + picker.value + '/');
+  let deferredPrompt = null;
+  const pwaGuide = document.querySelector('#pwa-guide');
+  const pwaPanels = {
+    'non-chrome': document.querySelector('#pwa-non-chrome'),
+    'ios-chrome': document.querySelector('#pwa-ios-chrome'),
+    'android-chrome': document.querySelector('#pwa-android-chrome'),
+  };
+  const openChromeBtn = document.querySelector('#pwa-open-chrome');
+  const copyLinkBtn = document.querySelector('#pwa-copy-link');
+  const androidPromptWrap = document.querySelector('#pwa-android-prompt');
+  const androidSteps = document.querySelector('#pwa-android-steps');
+  const androidInstallBtn = document.querySelector('#pwa-install-btn');
+  const ua = navigator.userAgent || '';
+  const isStandalone = window.navigator.standalone === true
+    || (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches
+      || window.matchMedia('(display-mode: fullscreen)').matches));
+  const isIOS = /iPhone|iPad|iPod/i.test(ua)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const isMobile = isIOS || isAndroid;
+  const isIOSChrome = isIOS && /CriOS/i.test(ua);
+  const isAndroidChrome = isAndroid && /Chrome/i.test(ua)
+    && !/EdgA|OPR|SamsungBrowser|DuckDuckGo|Firefox|FxiOS/i.test(ua);
+  const pwaDismissKey = 'bite.pwa.dismissed';
+  const isDismissed = () => {
+    try { return sessionStorage.getItem(pwaDismissKey) === '1'; } catch { return false; }
+  };
+  const setDismissed = () => {
+    try { sessionStorage.setItem(pwaDismissKey, '1'); } catch {}
+  };
+  const pwaState = () => {
+    if (!isMobile || isStandalone) return null;
+    if (isIOSChrome) return 'ios-chrome';
+    if (isAndroidChrome) return 'android-chrome';
+    return 'non-chrome';
+  };
+  const syncAndroidPrompt = () => {
+    const hasPrompt = Boolean(deferredPrompt);
+    if (androidPromptWrap) androidPromptWrap.hidden = !hasPrompt;
+    if (androidSteps) androidSteps.hidden = hasPrompt;
+  };
+  const syncInstallButton = () => {
+    if (!add) return;
+    add.hidden = isStandalone || (!deferredPrompt && !pwaState());
+  };
+  let pwaReturnFocus = null;
+  const showPwaGuide = (state, trigger) => {
+    if (!pwaGuide || !state || !pwaPanels[state]) return;
+    pwaReturnFocus = trigger || null;
+    Object.entries(pwaPanels).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== state;
+    });
+    const titleId = 'pwa-' + state + '-title';
+    pwaGuide.setAttribute('aria-labelledby', titleId);
+    pwaGuide.classList.toggle('is-ios-chrome', state === 'ios-chrome');
+    pwaGuide.classList.toggle('is-android', state === 'android-chrome');
+    if (state === 'android-chrome') syncAndroidPrompt();
+    pwaGuide.hidden = false;
+  };
+  const hidePwaGuide = remember => {
+    if (remember) setDismissed();
+    if (pwaGuide) pwaGuide.hidden = true;
+    if (pwaReturnFocus && typeof pwaReturnFocus.focus === 'function') {
+      pwaReturnFocus.focus();
+      pwaReturnFocus = null;
+    }
+  };
+  const sep = '//';
+  const targetLoc = location.host + location.pathname + location.search + location.hash;
+  const chromeUrl = location.protocol === 'https:'
+    ? 'googlechromes:' + sep + targetLoc
+    : '';
+  const androidChromeUrl = 'intent:' + sep + targetLoc + '#Intent;scheme='
+    + (location.protocol === 'https:' ? 'https' : 'http') + ';package=com.android.chrome;end';
+  if (openChromeBtn) {
+    openChromeBtn.onclick = () => {
+      const dest = isAndroid ? androidChromeUrl : chromeUrl;
+      if (dest) location.assign(dest);
+      else if (copyLinkBtn) copyLinkBtn.click();
+    };
+  }
+  if (copyLinkBtn) {
+    let copyTimer = 0;
+    const markCopied = () => {
+      copyLinkBtn.textContent = 'Copied!';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 2000);
+    };
+    copyLinkBtn.onclick = () => {
+      const url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(markCopied).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    };
+    const fallbackCopy = text => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); markCopied(); } catch {}
+      document.body.removeChild(ta);
+    };
+  }
+  const runNativeInstall = () => {
+    if (!deferredPrompt) return false;
+    const ev = deferredPrompt;
+    deferredPrompt = null;
+    ev.prompt();
+    syncAndroidPrompt();
+    syncInstallButton();
+    hidePwaGuide(false);
+    return true;
+  };
+  if (androidInstallBtn) {
+    androidInstallBtn.onclick = () => { runNativeInstall(); };
+  }
+  document.querySelectorAll('[data-pwa-dismiss]').forEach(btn => {
+    btn.onclick = () => hidePwaGuide(true);
+  });
+  if (pwaGuide) {
+    pwaGuide.addEventListener('click', e => {
+      if (e.target === pwaGuide) hidePwaGuide(true);
+    });
+  }
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
-    add.hidden = false;
-    add.onclick = () => { e.prompt(); add.hidden = true; };
+    deferredPrompt = e;
+    syncAndroidPrompt();
+    syncInstallButton();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (add) add.hidden = true;
+    hidePwaGuide(false);
   });
   const setOpen = open => {
     settingsPop.hidden = !open;
     settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
+  if (add) {
+    add.onclick = () => {
+      const state = pwaState();
+      if (state) {
+        setOpen(false);
+        showPwaGuide(state, settingsBtn);
+      } else {
+        runNativeInstall();
+      }
+    };
+  }
+  syncInstallButton();
+  const initialPwaState = pwaState();
+  if (initialPwaState && !isDismissed()) showPwaGuide(initialPwaState, null);
   settingsBtn.onclick = e => {
     e.stopPropagation();
     setOpen(settingsPop.hidden);
@@ -280,7 +696,9 @@ body.brand-start #over > div {
     if (!settingsPop.hidden && !settingsPop.contains(e.target) && !settingsBtn.contains(e.target)) setOpen(false);
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !settingsPop.hidden) { setOpen(false); settingsBtn.focus(); }
+    if (e.key !== 'Escape') return;
+    if (pwaGuide && !pwaGuide.hidden) { hidePwaGuide(true); return; }
+    if (!settingsPop.hidden) { setOpen(false); settingsBtn.focus(); }
   });
   updateNote();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
