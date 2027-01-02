@@ -319,7 +319,7 @@ body.brand-start #over > div {
   const find = id => document.getElementById(id);
   const again = find('again'), over = find('over'), stay = find('stay'), fresh = find('fresh'), what = find('over-what'), build = find('build');
   const note = 'bite.solo.new', prefix = 'bite.ue.solo.1.', words = what.textContent;
-  const records = ['bitesolo-a.sav', 'bitesolo-b.sav', 'bitesolo-resume.sav', 'bitesolo-close.sav', 'village.family.1', 'village.family.1.breakfast'];
+  const records = ['bitesolo-a.sav', 'bitesolo-b.sav', 'bitesolo-resume.sav', 'bitesolo-close.sav', 'village.family.1', 'village.family.1.breakfast', 'village.family.1.houses'];
   const known = new Map();
   let seen = null, turn = 0, wake = 0;
 
@@ -363,7 +363,7 @@ body.brand-start #over > div {
       location.assign('./v/' + seen.version + '/');
     } catch {
       stay.disabled = false;
-      what.textContent = 'That did not work. Your game is still here.';
+      what.textContent = 'Reset failed — save unchanged.';
     }
   }
   find('foot').append(again);
